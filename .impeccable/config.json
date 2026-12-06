@@ -1,0 +1,21 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "createdAt": "2026-12-06T14:03:27.536Z",
+        "reason": "Claude: fallback in the platform monospace stack used only for code blocks; DESIGN.md documents 'platform monospace stack, for code only'"
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00.000Z",
+  "title": "Design System: Portofolio + Blog",
+  "extensions": {
+    "colorMeta": {
+      "studio-black": { "role": "neutral", "displayName": "Studio Black", "canonical": "#080808", "tonalRamp": ["#000000", "#080808", "#0e0e0e", "#161616", "#222221", "#3a3a38", "#5c5c59", "#9b9b96"] },
+      "bone-white": { "role": "neutral", "displayName": "Bone White", "canonical": "#ededea", "tonalRamp": ["#3a3a38", "#5c5c59", "#7d7d79", "#9b9b96", "#b8b8b4", "#d0d0cc", "#ededea", "#f8f8f6"] },
+      "tape-grey": { "role": "neutral", "displayName": "Tape Grey", "canonical": "#9b9b96", "tonalRamp": ["#222221", "#3a3a38", "#5c5c59", "#7d7d79", "#9b9b96", "#b8b8b4", "#d0d0cc", "#ededea"] },
+      "record-lamp": { "role": "primary", "displayName": "Record-Lamp Vermilion", "canonical": "#ff5a3c", "tonalRamp": ["#3d140d", "#6b2316", "#99321f", "#c74329", "#ff5a3c", "#ff7d63", "#ffa08f", "#ffd2c8"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(237, 237, 234, 0.14)", "tonalRamp": [] },
+      "hairline-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "rgba(237, 237, 234, 0.34)", "tonalRamp": [] },
+      "code-well": { "role": "neutral", "displayName": "Code Well", "canonical": "#0e0e0e", "tonalRamp": [] },
+      "scroll-thumb": { "role": "neutral", "displayName": "Scroll Thumb", "canonical": "#3a3a38", "tonalRamp": [] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing greeting only." },
+      "headline": { "displayName": "Headline", "purpose": "Page and article titles." },
+      "title": { "displayName": "Title", "purpose": "Track titles, row headings, sheet rows, pager links." },
+      "body": { "displayName": "Body", "purpose": "Default text with tabular numerals." },
+      "prose": { "displayName": "Prose", "purpose": "Article reading text, 66ch max." },
+      "label": { "displayName": "Label", "purpose": "Dates, track numbers, notes, meta." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hover shifts and the landing entrance." },
+      { "name": "rise", "value": "0.9s, 110ms stagger", "purpose": "Single landing-page entrance." }
+    ],
+    "breakpoints": [
+      { "name": "small", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "The only call-to-action: underlined text with an arrow, lamp on hover.",
+      "html": "<a class=\"ds-go\" href=\"#\">Baca blog <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-go { display: inline-block; padding-block: 0.7rem; color: #ededea; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; font-weight: 500; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1.0625rem; transition: color 0.2s; } .ds-go:hover { color: #ff5a3c; } .ds-go:focus-visible { outline: 2px solid #ff5a3c; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header wordmark and grey text nav, current page underlined.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-mark\" href=\"#\">Nama Kamu</a><nav class=\"ds-nav\"><a href=\"#\">Pendidikan</a><a href=\"#\">Hobi</a><a href=\"#\" aria-current=\"page\">Blog</a></nav></header>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 1rem; border-bottom: 1px solid rgba(237,237,234,0.14); background: #080808; } .ds-mark { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; color: #ededea; text-decoration: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; } .ds-nav { display: flex; gap: 1.5rem; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 0.9375rem; } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #9b9b96; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; } .ds-nav a:hover { color: #ededea; border-color: rgba(237,237,234,0.34); } .ds-nav a[aria-current='page'] { color: #ededea; border-color: #ededea; } .ds-nav a:focus-visible { outline: 2px solid #ff5a3c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sheet Row",
+      "kind": "custom",
+      "refersTo": "track-row",
+      "description": "Landing summary row: label left, grey detail right, shifts and lights on hover.",
+      "html": "<ul class=\"ds-sheet\"><li><a href=\"#\"><span>Drum</span><span>Profesional</span></a></li><li><a href=\"#\"><span>Produksi musik</span><span>Amatir</span></a></li></ul>",
+      "css": ".ds-sheet { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(237,237,234,0.34); } .ds-sheet li { border-bottom: 1px solid rgba(237,237,234,0.14); } .ds-sheet a { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1rem 0; text-decoration: none; color: #ededea; } .ds-sheet a span:first-child { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.015em; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), color 0.2s; } .ds-sheet a span:last-child { color: #9b9b96; font-size: 0.975rem; transition: color 0.2s; } .ds-sheet a:hover span:first-child { transform: translateX(0.6rem); color: #ff5a3c; } .ds-sheet a:hover span:last-child { color: #ededea; } .ds-sheet a:focus-visible { outline: 2px solid #ff5a3c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Track Row",
+      "kind": "custom",
+      "refersTo": "track-row",
+      "description": "Blog tracklist entry: zero-padded number, title and summary, date and read time.",
+      "html": "<ol class=\"ds-tracks\"><li class=\"ds-track\"><a class=\"ds-track-link\" href=\"#\"><span class=\"ds-no\">03</span><span class=\"ds-main\"><span class=\"ds-title\">Judul tulisan</span><span class=\"ds-sum\">Ringkasan singkat tulisan.</span></span><span class=\"ds-meta\"><time>12 Nov 2026</time><span>5 mnt baca</span></span></a></li></ol>",
+      "css": ".ds-tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(237,237,234,0.34); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-feature-settings: 'tnum' 1; } .ds-track { border-bottom: 1px solid rgba(237,237,234,0.14); } .ds-track-link { display: grid; grid-template-columns: 3rem minmax(0,1fr) auto; gap: 0.5rem 1.25rem; padding: 1.35rem 0; text-decoration: none; align-items: baseline; color: #ededea; } .ds-no { color: #9b9b96; font-size: 0.9rem; } .ds-no, .ds-main { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), color 0.2s; } .ds-main { display: grid; gap: 0.3rem; } .ds-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; } .ds-sum { color: #9b9b96; max-width: 56ch; } .ds-meta { display: grid; text-align: right; color: #9b9b96; font-size: 0.9rem; white-space: nowrap; } .ds-track-link:hover .ds-no, .ds-track-link:hover .ds-main { transform: translateX(0.6rem); } .ds-track-link:hover .ds-no { color: #ff5a3c; } .ds-track-link:hover .ds-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-track-link:focus-visible { outline: 2px solid #ff5a3c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Info Row",
+      "kind": "custom",
+      "refersTo": "track-row",
+      "description": "Education and talent row: grey period or level, strong name over grey detail.",
+      "html": "<ol class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-when\">2025 - sekarang</span><span class=\"ds-rmain\"><strong>Universitas Hasanuddin</strong><span>Teknik Informatika</span></span><span class=\"ds-note\">S1</span></li></ol>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(237,237,234,0.34); font-family: 'Hanken Grotesk', system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: 9.5rem minmax(0,1fr) auto; gap: 0.5rem 1.5rem; padding-block: 1.35rem; border-bottom: 1px solid rgba(237,237,234,0.14); align-items: baseline; color: #ededea; } .ds-when { color: #9b9b96; font-size: 0.975rem; } .ds-rmain { display: grid; gap: 0.2rem; } .ds-rmain strong { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; } .ds-rmain span { color: #9b9b96; } .ds-note { color: #9b9b96; font-size: 0.9rem; text-align: right; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Article code sample on the half-step Code Well with a strong hairline border.",
+      "html": "<pre class=\"ds-pre\"><code>const bpm = 96</code></pre>",
+      "css": ".ds-pre { margin: 0; overflow-x: auto; padding: 1.1rem 1.25rem; border: 1px solid rgba(237,237,234,0.34); border-radius: 6px; background: #0e0e0e; color: #ededea; font-size: 0.95rem; line-height: 1.6; } .ds-pre code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: inherit; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Recording Session Sheet",
+    "overview": "The person is a session; the blog is the tracklist. Every surface is a studio-black ground carrying bone-white text, divided into rows by hairline rules the way a track sheet is ruled. The system is deliberately sparse: one accent, two typefaces, no ornament. Rows, numbers and rules do the work that cards, icons and gradients do elsewhere.",
+    "keyCharacteristics": [
+      "Pure near-black ground, bone-white ink, one vermilion lamp.",
+      "Structure by hairline rules, never by boxes or shadows.",
+      "Left-aligned, tight-tracked display type over quiet grey secondary text.",
+      "Tabular numerals for track numbers, dates, durations.",
+      "Placeholder text is marked (dotted underline or italic) so every slot is obviously replaceable."
+    ],
+    "rules": [
+      { "name": "The One Lamp Rule", "body": "Vermilion appears only in focus, selection and hover. It is never a fill for buttons, headings, or resting text; its rarity is what makes the lamp read as \"live\".", "section": "colors" },
+      { "name": "The Ink-and-Mute Rule", "body": "Hierarchy in text comes from bone-white versus tape-grey, not from additional hues.", "section": "colors" },
+      { "name": "The Tracklist Numeral Rule", "body": "Track numbers are zero-padded two digits in tabular figures, grey at rest and lamp on hover.", "section": "typography" },
+      { "name": "The Rule-Not-Box Rule", "body": "Group and separate with a hairline rule; never with a card, panel, or shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground at #080808 and the ink at #ededea; use tape grey (#9b9b96) for everything secondary.",
+      "Do reserve #ff5a3c for focus, selection and hover.",
+      "Do divide content with 1px hairlines (14% inside lists, 34% for the opening rule).",
+      "Do use Bricolage Grotesque with negative tracking for headings and Hanken Grotesk for text, with tabular numerals for numbers.",
+      "Do make hover a 0.6rem rightward shift plus a color change, using the shared ease cubic-bezier(0.16, 1, 0.3, 1).",
+      "Do keep placeholders visibly marked (dotted underline or italic) until real content replaces them.",
+      "Do honor prefers-reduced-motion: no pulse, no entrance, no hover shift."
+    ],
+    "donts": [
+      "Don't use cards, boxes, shadows, gradients or icons; rules and type carry the structure.",
+      "Don't use the lamp color as a resting fill or for large text.",
+      "Don't add a filled or outlined button; the action is an underlined text link with an arrow.",
+      "Don't drift to the dev-portfolio template look: gradient hero, skill cards, neon glow on black.",
+      "Don't center body content or widen prose beyond 66ch."
+    ]
+  }
+}
