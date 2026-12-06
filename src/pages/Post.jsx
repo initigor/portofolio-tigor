@@ -30,6 +30,15 @@ function Block({ b }) {
           </table>
         </div>
       )
+    case 'video':
+      return (
+        <figure className="video">
+          <video controls preload="metadata" playsInline aria-label={b.label}>
+            <source src={b.src} type="video/mp4" />
+            Peramban kamu tidak mendukung video ini.
+          </video>
+        </figure>
+      )
     case 'code':
       return <pre tabIndex={0}><code>{b.text}</code></pre>
     default:

@@ -182,6 +182,8 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .prose ul { padding-left: 1.2em; list-style: disc; }
 .prose li + li { margin-top: 0.4em; }
 .prose li::marker { color: var(--mute); }
+.video { margin: 2.2rem 0 0; }
+.video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line-strong); border-radius: 6px; }
 .prose h3 { font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.25; margin-top: 2em; }
 .prose h3 + * { margin-top: 0.6em; }
 .prose ol { padding-left: 1.4em; list-style: decimal; }

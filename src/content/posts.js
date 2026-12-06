@@ -1,7 +1,8 @@
 // Cara menambah tulisan: salin satu objek di bawah, ganti isinya, taruh di paling atas.
 // Jenis blok isi:
 //   'p' paragraf, 'h2' / 'h3' subjudul, 'ul' / 'ol' daftar (items),
-//   'table' tabel (head, rows), 'math' rumus LaTeX (tex), 'code' kode (text).
+//   'table' tabel (head, rows), 'math' rumus LaTeX (tex), 'code' kode (text),
+//   'video' video (src di folder public, label untuk pembaca layar).
 // Di dalam teks: **tebal** dan *miring*.
 
 const tex = String.raw
@@ -18,6 +19,8 @@ export const posts = [
       { type: 'p', text: 'Komputer bisa menyelesaikan hampir semua masalah yang kita berikan, tetapi sebagian masalah butuh waktu lebih lama dari umur alam semesta. Perbedaan antara masalah yang "mudah" dan yang "mustahil dalam praktik" itulah yang dipelajari dalam **kompleksitas komputasi**.' },
       { type: 'p', text: 'Pernah bertanya kenapa Google Maps menemukan rute tercepat dalam sekejap, sementara menyusun jadwal kuliah yang sempurna untuk seluruh kampus terasa sangat sulit, bahkan bagi superkomputer? Tulisan ini mengajak kamu mengenal ide di balik pertanyaan itu, dari sudut pandang anak informatika, dengan bahasa yang tidak perlu latar belakang IT. Rumus dan istilah pentingnya tetap kita bahas, tetapi pelan-pelan.' },
       { type: 'p', text: 'Pembahasannya berakar dari **teori bahasa dan automata**, cabang informatika yang mempelajari "seberapa pintar" sebuah mesin hitung dan apa saja yang bisa (dan tidak bisa) ia kerjakan.' },
+
+      { type: 'video', src: '/videos/kompleksitas-komputasi.mp4', label: 'Video: Kenapa Komputer Juga Bisa Kewalahan? Mengenal Kompleksitas Komputasi' },
 
       { type: 'h2', text: 'Apa Itu Kompleksitas Komputasi?' },
       { type: 'p', text: 'Kompleksitas komputasi mengukur **sumber daya yang dibutuhkan untuk menyelesaikan suatu masalah**, terutama **waktu** (berapa banyak langkah) dan **ruang** (berapa banyak memori), dibandingkan dengan besar masalahnya.' },
