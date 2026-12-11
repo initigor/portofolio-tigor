@@ -3,11 +3,238 @@
 //   'p' paragraf, 'h2' / 'h3' subjudul, 'ul' / 'ol' daftar (items),
 //   'table' tabel (head, rows), 'math' rumus LaTeX (tex), 'code' kode (text),
 //   'video' video (src di folder public, label untuk pembaca layar).
-// Di dalam teks: **tebal** dan *miring*.
+// Di dalam teks: **tebal**, *miring*, dan `kode`.
 
 const tex = String.raw
 
 export const posts = [
+  {
+    slug: 'teori-bahasa-formal-dan-automata',
+    title: 'Teori Bahasa Formal dan Automata: Ternyata Dipakai di Mana-Mana',
+    summary:
+      '"Ini nanti dipakai di mana sih?" Dari fitur Ctrl+F, kompiler, sampai lampu lalu lintas: pemanfaatan teori bahasa formal dan automata, lengkap dengan rumusnya.',
+    date: '2026-12-11',
+    minutes: 6,
+    body: [
+      { type: 'p', text: 'Waktu pertama kali kuliah Teori Bahasa dan Otomata, banyak mahasiswa informatika bertanya: "Ini nanti dipakai di mana sih?" Jawabannya mengejutkan: hampir semua software yang kamu pakai sehari-hari menyimpan ide dari mata kuliah ini. Mulai dari fitur Ctrl+F, kompiler, sampai lampu lalu lintas. Di tulisan ini aku bahas pemanfaatannya dengan bahasa sederhana, tapi tetap lengkap dengan rumusnya.' },
+
+      { type: 'h2', text: '1. Bekal Dasar: Bahasa dan Mesin' },
+      { type: 'p', text: 'Sebelum masuk ke penerapan, kita samakan istilah dulu.' },
+      { type: 'ul', items: [
+        '**Alfabet (Σ)** adalah himpunan simbol yang boleh dipakai. Contoh: Σ = {0, 1}.',
+        '**String** adalah rangkaian simbol dari alfabet, misalnya `0110`.',
+        '**Σ∗** adalah himpunan semua string yang mungkin dibuat dari Σ.',
+        '**Bahasa (L)** adalah himpunan string yang "dianggap benar", dengan L ⊆ Σ∗.',
+      ] },
+      { type: 'p', text: 'Jadi dalam teori ini, "bahasa" tidak harus bahasa manusia. Himpunan semua kode Python yang valid pun adalah sebuah bahasa.' },
+
+      { type: 'h3', text: 'Finite Automata: Mesin Paling Sederhana' },
+      { type: 'p', text: 'Mesin ini membaca string simbol demi simbol dan hanya "mengingat" posisi state-nya saat ini. Secara formal, Deterministic Finite Automata (DFA) adalah 5-tuple:' },
+      { type: 'math', tex: tex`M = (Q, \Sigma, \delta, q_0, F)` },
+      { type: 'table', head: ['Simbol', 'Arti'], rows: [
+        ['Q', 'Himpunan state'],
+        ['Σ', 'Alfabet input'],
+        ['δ : Q × Σ → Q', 'Fungsi transisi'],
+        ['q₀', 'State awal'],
+        ['F ⊆ Q', 'Himpunan state akhir (penerima)'],
+      ] },
+      { type: 'p', text: 'Bahasa yang dikenali mesin M:' },
+      { type: 'math', tex: tex`L(M) = \{\, w \in \Sigma^* \mid \delta^*(q_0, w) \in F \,\}` },
+      { type: 'p', text: 'Artinya, sebuah string diterima kalau setelah dibaca sampai habis, mesin berhenti di state akhir.' },
+      { type: 'p', text: '**Contoh:** DFA yang menerima string biner dengan jumlah angka 1 genap. Mesin ini hanya perlu dua state: q₀ (jumlah 1 genap, sekaligus state awal dan akhir) dan q₁ (jumlah 1 ganjil). Membaca `0` tidak mengubah state, sedangkan membaca `1` membuat mesin berpindah antara q₀ dan q₁. String `1011` berakhir di q₁ sehingga ditolak, sedangkan `1001` berakhir di q₀ sehingga diterima.' },
+      { type: 'p', text: 'Mesin ini tidak perlu menyimpan seluruh string. Ia cukup mengingat satu hal: genap atau ganjil.' },
+
+      { type: 'h2', text: '2. Kompiler: Penerapan Paling Klasik' },
+      { type: 'p', text: 'Saat kamu menekan tombol "Run", kompiler atau interpreter bekerja dalam beberapa tahap, dan hampir setiap tahap memakai teori bahasa formal:' },
+      { type: 'ol', items: [
+        '**Analisis leksikal (lexer).** Kode dipecah menjadi potongan bermakna yang disebut token (kata kunci, nama variabel, angka, operator). Tahap ini memakai **regular expression** dan **finite automata**. Contoh pola nama variabel: `[a-zA-Z_][a-zA-Z0-9_]*`. Artinya, diawali huruf atau garis bawah, lalu diikuti huruf, angka, atau garis bawah sebanyak apa pun.',
+        '**Analisis sintaks (parser).** Token disusun menjadi pohon struktur dan diperiksa apakah susunannya sah menurut aturan bahasa. Tahap ini memakai **Context Free Grammar** dan **Pushdown Automata**. Inilah yang memunculkan pesan `syntax error`.',
+        '**Analisis semantik dan pembuatan kode.** Pohon dari parser diperiksa maknanya (misalnya tipe data) lalu diterjemahkan ke kode mesin.',
+      ] },
+      { type: 'p', text: 'Alat-alat seperti **Lex/Flex**, **Yacc/Bison**, dan **ANTLR** pada dasarnya adalah generator otomatis: kamu tulis regex dan grammar-nya, dan alat itu membangunkan automata-nya untukmu.' },
+
+      { type: 'h2', text: '3. Regular Expression: Senjata Sehari-hari Programmer' },
+      { type: 'p', text: 'Regular expression dibangun dari tiga operasi dasar:' },
+      { type: 'table', head: ['Operasi', 'Notasi', 'Arti'], rows: [
+        ['Union', '`a | b`', 'a **atau** b'],
+        ['Konkatenasi', '`ab`', 'a **diikuti** b'],
+        ['Kleene star', '`a*`', 'a diulang **nol kali atau lebih**'],
+      ] },
+      { type: 'p', text: 'Contoh, ekspresi `(a|b)*abb` menerima semua string dari a dan b yang berakhiran "abb".' },
+      { type: 'p', text: 'Ada teorema penting dari Kleene: **sebuah bahasa bisa dinyatakan dengan regular expression jika dan hanya jika bahasa itu dikenali oleh suatu finite automata.** Jadi regex dan automata adalah dua wajah dari hal yang sama.' },
+      { type: 'p', text: 'Pemakaiannya ada di mana-mana:' },
+      { type: 'ul', items: [
+        'Fitur cari dan ganti di editor teks',
+        'Perintah `grep` di terminal',
+        'Validasi form (format email, nomor telepon, password)',
+        'Web scraping dan pembersihan data',
+      ] },
+
+      { type: 'h2', text: '4. Finite State Machine di Software dan Game' },
+      { type: 'p', text: 'Banyak sistem punya "status" yang berpindah berdasarkan kejadian, dan itu cocok dimodelkan dengan automata:' },
+      { type: 'ul', items: [
+        '**Lampu lalu lintas:** merah → hijau → kuning → merah.',
+        '**Mesin penjual otomatis:** menunggu koin → koin cukup → mengeluarkan barang.',
+        '**Karakter game (NPC):** patroli → melihat pemain → mengejar → menyerang.',
+        '**Protokol jaringan:** koneksi TCP berpindah antara state seperti LISTEN, ESTABLISHED, dan CLOSED.',
+        '**Alur UI:** halaman login → verifikasi → dashboard.',
+      ] },
+      { type: 'p', text: 'Untuk sistem yang menghasilkan output, dipakai varian **Mealy machine** dan **Moore machine**:' },
+      { type: 'ul', items: [
+        'Moore: output ditentukan oleh state saja, **λ : Q → Δ**',
+        'Mealy: output ditentukan oleh state dan input, **λ : Q × Σ → Δ**',
+      ] },
+      { type: 'p', text: 'Keuntungannya, perilaku sistem jadi terdefinisi jelas dan mudah diuji. Setiap kemungkinan perpindahan bisa dihitung dan diperiksa.' },
+
+      { type: 'h2', text: '5. Struktur Bersarang: JSON, XML, dan Bahasa Alami' },
+      { type: 'p', text: 'Mengapa regex tidak cukup untuk memeriksa apakah tanda kurung atau tag HTML tertutup dengan benar? Karena struktur bersarang butuh "menghitung", dan finite automata tidak punya memori untuk itu. Di sinilah **CFG dan Pushdown Automata** dipakai:' },
+      { type: 'ul', items: [
+        '**Parser JSON dan XML** memeriksa apakah `{ }` dan `<tag> </tag>` berpasangan benar.',
+        '**Bahasa pemrograman** punya blok kode bersarang (`if` di dalam `for` di dalam fungsi).',
+        '**Natural Language Processing (NLP)** memakai grammar untuk memecah struktur kalimat, misalnya mengenali subjek, predikat, dan objek.',
+      ] },
+
+      { type: 'h2', text: '6. Keamanan dan Verifikasi Software' },
+      { type: 'p', text: 'Teori ini juga dipakai untuk menjaga software tetap benar dan aman:' },
+      { type: 'ul', items: [
+        '**Model checking.** Sistem dimodelkan sebagai automata, lalu dicek secara otomatis apakah ada jalur yang menuju keadaan berbahaya. Ini dipakai untuk memverifikasi protokol dan sistem kritis.',
+        '**Grammar-based fuzzing.** Penguji keamanan memakai grammar untuk menghasilkan banyak input yang bentuknya valid tapi aneh, demi menemukan celah pada program.',
+        '**Deteksi intrusi dan filter spam.** Pola serangan atau spam dikenali dengan pencocokan pola berbasis automata.',
+        '**ReDoS.** Regex yang ditulis sembarangan bisa membuat server macet karena proses pencocokan menjadi sangat lambat. Memahami cara kerja automata membantu kita menghindari jebakan ini.',
+      ] },
+
+      { type: 'h2', text: '7. Desain Hardware dan Sirkuit Digital' },
+      { type: 'p', text: 'Chip, pengendali mesin, dan prosesor memakai rangkaian sekuensial yang pada dasarnya adalah finite state machine. Insinyur menggambar diagram state-nya dulu, lalu menerjemahkannya menjadi rangkaian logika. Jadi automata bukan hanya urusan software.' },
+
+      { type: 'h2', text: '8. Batas Kemampuan Komputer: Mesin Turing' },
+      { type: 'p', text: 'Di puncak hierarki ada **Mesin Turing**, model teoretis dari komputer modern. Teori ini juga memberi tahu kita hal yang mengejutkan: **ada masalah yang tidak mungkin dipecahkan oleh program apa pun.**' },
+      { type: 'p', text: 'Contoh terkenalnya adalah **Halting Problem**, yaitu menentukan apakah sebuah program akan berhenti atau berjalan selamanya:' },
+      { type: 'math', tex: tex`\begin{gathered} \text{HALT} = \{\, \langle M, w \rangle \mid \\ \text{mesin } M \text{ berhenti pada input } w \,\} \end{gathered}` },
+      { type: 'p', text: 'Alan Turing membuktikan bahwa bahasa HALT bersifat **undecidable**, yang berarti tidak ada algoritma yang bisa menjawabnya dengan benar untuk semua kasus. Akibatnya, tidak akan pernah ada "pendeteksi bug sempurna" yang bisa memeriksa semua program. Pengetahuan ini membuat kita realistis tentang apa yang bisa dan tidak bisa diharapkan dari tools analisis kode.' },
+
+      { type: 'h2', text: 'Ringkasan: Dari Teori ke Praktik' },
+      { type: 'table', head: ['Tingkat', 'Model', 'Contoh pemanfaatan'], rows: [
+        ['Regular', 'Finite Automata, Regex', 'Lexer, pencarian teks, validasi input, FSM game'],
+        ['Context-Free', 'CFG, Pushdown Automata', 'Parser kompiler, JSON/XML, NLP'],
+        ['Context-Sensitive', 'Linear Bounded Automata', 'Analisis bahasa yang lebih kompleks (lebih jarang dipakai langsung)'],
+        ['Unrestricted', 'Mesin Turing', 'Dasar teori komputasi, batas kemampuan komputer'],
+      ] },
+
+      { type: 'h2', text: 'Kesimpulan' },
+      { type: 'p', text: 'Teori bahasa formal dan automata adalah fondasi dari banyak hal yang kita anggap biasa: kompiler yang menerjemahkan kodemu, regex yang mencari teks, mesin status di game dan protokol jaringan, sampai alat verifikasi keamanan. Teori ini juga memberi tahu kita batas dari komputasi itu sendiri.' },
+      { type: 'p', text: 'Jadi lain kali ada yang bertanya "belajar automata itu buat apa?", jawabannya: **supaya kamu tahu bagaimana komputer memahami bahasa, dan sejauh mana ia bisa melakukannya.**' },
+    ],
+  },
+  {
+    slug: 'context-free-grammar',
+    title: 'Context Free Grammar: Cara Komputer Memahami "Tata Bahasa"',
+    summary:
+      'Bagaimana kompiler tahu kode programmu salah kurung? Mengenal Context Free Grammar, Pushdown Automata, dan hierarki Chomsky dengan bahasa yang bisa dipahami siapa saja.',
+    date: '2026-12-11',
+    minutes: 5,
+    body: [
+      { type: 'p', text: 'Pernah bertanya-tanya bagaimana kompiler tahu kode programmu salah kurung, atau bagaimana Google Translate memecah kalimat? Di balik itu semua ada konsep dari teori bahasa dan otomata bernama **Context Free Grammar (CFG)**. Di tulisan ini aku jelaskan dari sudut pandang anak informatika, tapi dengan bahasa yang bisa dipahami siapa saja.' },
+
+      { type: 'h2', text: '1. Apa Itu Context Free Grammar?' },
+      { type: 'p', text: 'Bayangkan kamu punya buku resep pembentuk kalimat. Isinya aturan seperti:' },
+      { type: 'ul', items: [
+        'Kalimat terdiri dari subjek diikuti predikat.',
+        'Subjek bisa berupa "kucing" atau "anjing".',
+        'Predikat bisa berupa "tidur" atau "makan".',
+      ] },
+      { type: 'p', text: 'Dengan aturan itu kamu bisa menghasilkan kalimat "kucing tidur" atau "anjing makan". Kamu tidak perlu menghafal semua kalimat, cukup punya aturannya. **CFG adalah buku aturan seperti itu, tapi ditulis secara matematis.**' },
+      { type: 'p', text: 'Kata **"context free"** artinya tiap aturan bisa dipakai kapan saja tanpa peduli apa yang ada di kiri atau kanannya. Kalau aturan bilang "Subjek boleh diganti jadi kucing", ia akan diganti begitu saja, tidak peduli kata sebelumnya apa.' },
+
+      { type: 'h3', text: 'Definisi Formal' },
+      { type: 'p', text: 'CFG didefinisikan sebagai 4-tuple:' },
+      { type: 'math', tex: tex`G = (V, T, P, S)` },
+      { type: 'table', head: ['Simbol', 'Nama', 'Penjelasan sederhana'], rows: [
+        ['V', 'Variabel (non-terminal)', '"Kategori" yang masih bisa diurai lagi, misalnya Subjek, Predikat'],
+        ['T', 'Terminal', '"Bahan jadi" yang tidak diurai lagi, misalnya kucing, tidur'],
+        ['P', 'Production rules', 'Aturan penggantian'],
+        ['S', 'Start symbol', 'Titik awal penurunan, dengan S ∈ V'],
+      ] },
+      { type: 'p', text: 'Setiap aturan produksi berbentuk:' },
+      { type: 'math', tex: tex`\begin{gathered} A \to \alpha \\ \text{dengan } A \in V \text{ dan } \alpha \in (V \cup T)^* \end{gathered}` },
+      { type: 'p', text: 'Artinya, satu variabel A di sisi kiri boleh diganti dengan rangkaian variabel dan terminal α (boleh kosong) di sisi kanan.' },
+      { type: 'p', text: 'Bahasa yang dihasilkan grammar G ditulis:' },
+      { type: 'math', tex: tex`L(G) = \{\, w \in T^* \mid S \Rightarrow^* w \,\}` },
+      { type: 'p', text: 'Artinya, semua string yang hanya berisi terminal dan bisa diturunkan dari S lewat aturan-aturan tadi.' },
+
+      { type: 'h2', text: '2. Contoh: Bahasa aⁿbⁿ' },
+      { type: 'p', text: 'Ini contoh klasik. Kita ingin menghasilkan string dengan jumlah "a" sama dengan jumlah "b", seperti `ab`, `aabb`, `aaabbb`.' },
+      { type: 'p', text: 'Grammar-nya:' },
+      { type: 'math', tex: tex`S \to aSb \mid \varepsilon` },
+      { type: 'p', text: 'dengan ε berarti string kosong, dan tanda `|` berarti "atau".' },
+      { type: 'p', text: 'Mari turunkan `aaabbb`:' },
+      { type: 'math', tex: tex`S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaaSbbb \Rightarrow aaabbb` },
+      { type: 'p', text: 'Aturan pertama dipakai tiga kali untuk "membungkus" S dengan a di kiri dan b di kanan, lalu aturan kedua (ε) menghentikan prosesnya.' },
+      { type: 'p', text: 'Bahasa ini mencakup semua string aⁿbⁿ dengan n ≥ 0, dan kita bisa menuliskannya sebagai:' },
+      { type: 'math', tex: tex`L = \{\, a^n b^n \mid n \ge 0 \,\}` },
+
+      { type: 'h3', text: 'Contoh Lain: Ekspresi Aritmetika' },
+      { type: 'p', text: 'Kompiler memakai CFG seperti ini untuk memahami `2 + 3 * 4`:' },
+      { type: 'code', text: 'E → E + T | T\nT → T * F | F\nF → ( E ) | angka' },
+      { type: 'p', text: 'Karena `*` ada di level T yang lebih "dalam" daripada `+` di level E, grammar ini otomatis membuat perkalian dikerjakan lebih dulu. Prioritas operator ternyata bisa "ditanam" langsung ke dalam grammar.' },
+
+      { type: 'h2', text: '3. Parse Tree dan Ambiguitas' },
+      { type: 'p', text: 'Setiap penurunan bisa digambar sebagai **pohon penurunan (parse tree)**. S ada di akar, variabel menjadi cabang, dan terminal menjadi daun. Kalau daun-daunnya dibaca dari kiri ke kanan, kamu mendapatkan string hasilnya.' },
+      { type: 'p', text: 'Ada kalanya satu string punya lebih dari satu parse tree yang berbeda. Grammar seperti ini disebut **ambigu**. Contohnya kalimat "saya melihat orang dengan teropong". Siapa yang membawa teropong, saya atau orangnya? Dalam pemrograman, ambiguitas itu berbahaya karena komputer bisa menafsirkan kode dengan cara yang tidak kita maksud.' },
+
+      { type: 'h2', text: '4. "Mesin"-nya: Pushdown Automata (PDA)' },
+      { type: 'p', text: 'Pertanyaan berikutnya: **mesin apa yang bisa mengenali bahasa CFG?** Jawabannya adalah **Pushdown Automata (PDA)**.' },
+      { type: 'h3', text: 'Analogi' },
+      { type: 'p', text: 'Bayangkan kamu memeriksa apakah tanda kurung di sebuah ekspresi seimbang, misalnya `((()))`. Kamu butuh "ingatan" untuk menghitung berapa kurung buka yang belum ditutup. Mesin biasa (finite automata) hanya punya memori terbatas sehingga tidak bisa menghitung sebanyak apa pun. PDA mengatasinya dengan membawa **tumpukan (stack)** seperti tumpukan piring: yang terakhir ditaruh adalah yang pertama diambil.' },
+      { type: 'h3', text: 'Definisi Formal' },
+      { type: 'p', text: 'PDA adalah 7-tuple:' },
+      { type: 'math', tex: tex`M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)` },
+      { type: 'table', head: ['Simbol', 'Arti'], rows: [
+        ['Q', 'Himpunan state'],
+        ['Σ', 'Alfabet input'],
+        ['Γ', 'Alfabet stack'],
+        ['δ', 'Fungsi transisi'],
+        ['q₀', 'State awal'],
+        ['Z₀', 'Simbol awal di stack'],
+        ['F', 'Himpunan state akhir'],
+      ] },
+      { type: 'p', text: 'Fungsi transisinya:' },
+      { type: 'math', tex: tex`\begin{gathered} \delta : Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \\ \text{himpunan bagian dari } (Q \times \Gamma^*) \end{gathered}` },
+      { type: 'p', text: 'Artinya, berdasarkan state saat ini, simbol input (atau tanpa input), dan simbol teratas stack, mesin memutuskan pindah ke state mana dan apa yang diganti di puncak stack.' },
+
+      { type: 'h3', text: 'Cara Kerja: Mengenali aⁿbⁿ' },
+      { type: 'p', text: 'Strateginya begini:' },
+      { type: 'ol', items: [
+        'Setiap membaca **a**, masukkan satu penanda ke stack (**push**).',
+        'Setelah itu, setiap membaca **b**, keluarkan satu penanda dari stack (**pop**).',
+        'Kalau input habis dan stack kosong, string **diterima**. Kalau tidak, string **ditolak**.',
+      ] },
+      { type: 'p', text: 'Untuk `aaabbb`: tiga "a" membuat stack berisi tiga penanda, lalu tiga "b" mengosongkannya satu per satu. Stack kosong, jadi diterima. Untuk `aabbb`, stack sudah kosong tapi masih ada "b" tersisa, jadi ditolak.' },
+      { type: 'p', text: 'Itulah kenapa PDA "bisa menghitung" sementara mesin yang lebih sederhana tidak.' },
+      { type: 'p', text: '**Teorema penting:** bahasa dikenali oleh suatu PDA **jika dan hanya jika** bahasa itu dihasilkan oleh suatu CFG. Keduanya setara, hanya dilihat dari dua sisi: CFG sebagai pembangkit, PDA sebagai pengenal.' },
+
+      { type: 'h2', text: '5. Hubungan dengan Hierarki Chomsky' },
+      { type: 'p', text: 'Noam Chomsky mengelompokkan grammar menjadi 4 tingkat berdasarkan seberapa "bebas" aturan produksinya:' },
+      { type: 'table', head: ['Tipe', 'Nama', 'Bentuk aturan', 'Mesin pengenal'], rows: [
+        ['Tipe 0', 'Unrestricted', 'α → β (bebas)', 'Mesin Turing'],
+        ['Tipe 1', 'Context-Sensitive', 'αAβ → αγβ, dengan |γ| ≥ 1', 'Linear Bounded Automata'],
+        ['**Tipe 2**', '**Context-Free**', '**A → α**', '**Pushdown Automata**'],
+        ['Tipe 3', 'Regular', 'A → aB atau A → a', 'Finite Automata'],
+      ] },
+      { type: 'p', text: 'Tingkatan ini bersarang seperti boneka matryoshka:' },
+      { type: 'math', tex: tex`\begin{gathered} \text{Regular} \subset \text{Context-Free} \\ \subset \text{Context-Sensitive} \subset \text{Unrestricted} \end{gathered}` },
+      { type: 'p', text: 'Artinya, setiap bahasa regular pasti context-free, tapi tidak sebaliknya. Contohnya aⁿbⁿ adalah context-free tapi **bukan** regular, sebab ia butuh stack untuk menghitung. Sementara bahasa aⁿbⁿcⁿ sudah di luar jangkauan CFG dan masuk ke context-sensitive.' },
+      { type: 'p', text: 'Jadi CFG ada di tengah-tengah. Ia lebih kuat daripada regular expression (cukup untuk kurung bersarang, struktur kalimat, dan sintaks bahasa pemrograman), tapi lebih sederhana dan lebih mudah dianalisis daripada tingkat di atasnya.' },
+
+      { type: 'h2', text: 'Kesimpulan' },
+      { type: 'ul', items: [
+        '**CFG** adalah kumpulan aturan penggantian berbentuk **A → α** untuk menghasilkan string-string suatu bahasa.',
+        'Ia didefinisikan sebagai **G = (V, T, P, S)**.',
+        'Mesin pengenalnya adalah **Pushdown Automata**, yaitu mesin dengan stack sebagai memori.',
+        'Dalam **hierarki Chomsky**, CFG adalah **Tipe 2**, lebih kuat dari Regular (Tipe 3) dan lebih terbatas dari Context-Sensitive (Tipe 1).',
+      ] },
+      { type: 'p', text: 'Kalau suatu hari kamu melihat error "syntax error" di kode, ingatlah bahwa di balik layar ada sebuah CFG yang sedang bilang: "Susunan ini tidak ada di buku aturanku."' },
+    ],
+  },
   {
     slug: 'kompleksitas-komputasi',
     title: 'Kenapa Komputer Juga Bisa Kewalahan? Mengenal Kompleksitas Komputasi',

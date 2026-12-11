@@ -188,6 +188,7 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .prose h3 + * { margin-top: 0.6em; }
 .prose ol { padding-left: 1.4em; list-style: decimal; }
 .prose strong { font-weight: 600; }
+.prose :not(pre) > code { background: #171717; border-radius: 4px; padding: 0.1em 0.35em; }
 .math { overflow-x: auto; padding: 0.9rem 0; font-size: 1.05rem; }
 .math .katex-display { margin: 0; text-align: left; }
 .math .katex-display > .katex { text-align: left; }

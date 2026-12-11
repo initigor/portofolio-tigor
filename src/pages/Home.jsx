@@ -33,7 +33,7 @@ export default function Home() {
             <li key={e.school} className="row">
               <span className="row-when">{e.period}</span>
               <span className="row-main">
-                <strong className={e.placeholder ? 'ph' : undefined}>{e.school}</strong>
+                <strong>{e.school}</strong>
                 <span>{e.program}</span>
               </span>
               <span className="row-note">{e.note}</span>

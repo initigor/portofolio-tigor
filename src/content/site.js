@@ -24,10 +24,9 @@ export const education = [
   },
   {
     period: '2022 – 2025',
-    school: 'Nama SMA Kamu',
+    school: 'SMA Katolik Rajawali',
     program: 'Sekolah Menengah Atas',
     note: 'Pendidikan terakhir sebelum kuliah',
-    placeholder: true,
   },
 ]
 

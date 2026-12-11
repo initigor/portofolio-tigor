@@ -24,7 +24,7 @@ function Block({ b }) {
             <thead><tr>{b.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
             <tbody>
               {b.rows.map((r) => (
-                <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>
+                <tr key={r[0]}>{r.map((c, i) => <td key={i}><Inline text={c} /></td>)}</tr>
               ))}
             </tbody>
           </table>
