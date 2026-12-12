@@ -7,6 +7,7 @@ export default function Header() {
       <div className="wrap bar-in">
         <Link to="/" className="mark" aria-label={`${site.name}, ke beranda`}>
           <span>{site.name}</span>
+          <span className="nim">{site.nim}</span>
         </Link>
         <nav aria-label="Utama" className="nav">
           <Link to="/#pendidikan">Pendidikan</Link>

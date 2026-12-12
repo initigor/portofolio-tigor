@@ -15,6 +15,9 @@ export default function Home() {
           {site.greeting} {site.name}.
         </h1>
         <p className="lede rise" style={{ '--i': 1 }}>{site.intro}</p>
+        <p className="nim-line rise" style={{ '--i': 1 }}>
+          <span>NIM</span> <span className="nim">{site.nim}</span>
+        </p>
         <p className="rise" style={{ '--i': 2 }}>
           <Link className="go" to="/blog">Baca blog <span aria-hidden="true">→</span></Link>
         </p>

@@ -101,6 +101,10 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.35rem; }
 .mark { min-height: 2.75rem; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em; }
 .mark .ph { text-decoration: none; }
+.mark { gap: 0.6rem; }
+.nim { font-family: var(--text); font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.nim-line { margin-top: 1rem; display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.nim-line .nim { font-size: 0.9375rem; letter-spacing: 0.04em; text-transform: none; color: var(--ink); }
 .nav { display: flex; gap: clamp(1rem, 3vw, 1.75rem); font-size: 0.9375rem; }
 .nav a { text-decoration: none; color: var(--mute); display: inline-flex; align-items: center; min-height: 2.75rem; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
 .nav a:hover { color: var(--ink); border-color: var(--line-strong); }

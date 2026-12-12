@@ -3,6 +3,7 @@
 
 export const site = {
   name: 'Christian Tigor Oloan Lande',
+  nim: 'D121251075',
   greeting: 'Halo, aku',
   intro:
     'Mahasiswa Teknik Informatika angkatan 2025 di Universitas Hasanuddin. Tech enthusiast sekaligus musisi yang aktif bermain sebagai drummer hingga saat ini.',
